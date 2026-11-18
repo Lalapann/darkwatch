@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher em paisagem: a capa oficial em tela cheia, insígnia e título à
+     esquerda, botões à direita. Os mesmos ids do layout de retrato. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/dw_abyss">
+
+    <ImageView
+        android:id="@+id/launcher_cover"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/launcher_cover"
+        android:scaleType="centerCrop"
+        android:contentDescription="@string/launcher_title" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/scrim_gradient" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:paddingLeft="48dp"
+        android:paddingRight="48dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <ImageView
+                android:id="@+id/launcher_insignia"
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:src="@drawable/launcher_insignia"
+                android:contentDescription="@string/launcher_title" />
+
+            <TextView
+                android:id="@+id/launcher_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/launcher_title"
+                android:textColor="@color/dw_moonlight_pale"
+                android:textSize="36sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.2" />
+
+            <TextView
+                android:id="@+id/launcher_subtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/launcher_subtitle"
+                android:textColor="@color/dw_blood_bright"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.35" />
+
+            <View
+                android:layout_width="160dp"
+                android:layout_height="1dp"
+                android:layout_marginTop="10dp"
+                android:background="@color/dw_steel_blue" />
+
+            <TextView
+                android:id="@+id/launcher_status"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:text="@string/launcher_game_missing"
+                android:textColor="@color/dw_moonlight"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <Button
+                android:id="@+id/button_play"
+                android:layout_width="280dp"
+                android:layout_height="52dp"
+                android:background="@drawable/btn_primary"
+                android:text="@string/launcher_play"
+                android:textColor="@color/dw_moonlight_pale"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.12" />
+
+            <Button
+                android:id="@+id/button_import"
+                android:layout_width="280dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_secondary"
+                android:text="@string/launcher_import"
+                android:textColor="@color/dw_moonlight_pale"
+                android:textSize="16sp"
+                android:letterSpacing="0.08" />
+
+            <Button
+                android:id="@+id/button_options"
+                android:layout_width="280dp"
+                android:layout_height="52dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/btn_secondary"
+                android:text="@string/launcher_options"
+                android:textColor="@color/dw_moonlight_pale"
+                android:textSize="16sp"
+                android:letterSpacing="0.08" />
+
+            <TextView
+                android:id="@+id/launcher_version"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:textColor="@color/dw_blue_mid"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

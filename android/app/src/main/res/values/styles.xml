@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tema do launcher e dos diálogos, nas cores da capa do Darkwatch. Só APIs do
+     framework (sem androidx): o projeto não tem dependências de suporte. -->
+<resources>
+    <style name="DarkwatchLauncher" parent="@android:style/Theme.Material.NoActionBar.Fullscreen">
+        <item name="android:windowBackground">@color/dw_abyss</item>
+        <item name="android:colorPrimary">@color/dw_steel_blue</item>
+        <item name="android:colorPrimaryDark">@color/dw_navy_deep</item>
+        <item name="android:colorAccent">@color/dw_moonlight</item>
+        <item name="android:textColorPrimary">@color/dw_moonlight_pale</item>
+        <item name="android:textColorSecondary">@color/dw_moonlight</item>
+        <item name="android:windowFullscreen">true</item>
+    </style>
+
+    <style name="DarkwatchDialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:windowBackground">@color/dw_panel</item>
+        <item name="android:colorPrimary">@color/dw_steel_blue</item>
+        <item name="android:colorAccent">@color/dw_moonlight</item>
+        <item name="android:textColorPrimary">@color/dw_moonlight_pale</item>
+        <item name="android:textColorSecondary">@color/dw_moonlight</item>
+    </style>
+</resources>

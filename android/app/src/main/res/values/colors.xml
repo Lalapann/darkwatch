@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta extraída da arte oficial do Darkwatch (launcher/assets/cover-darker-edition.png
+     e insignia.png), por quantização da imagem — nada chutado de outro jogo:
+     - luar pálido #DBE6F8 (13,2% da capa) e azul-luar #98B5E6 (14,2%): a lua cheia
+     - azul-aço #4467AB (11,8%) e azul-médio #6A85B6 (10,6%): o céu e as nuvens
+     - azul-noite #162035 (8,9%) e #2B3A5C (8,5%): o fundo escuro da capa
+     - ardósia #3D4255 (6,5%): os tons médios do personagem
+     - abismo #080707 (10,0%) e #121419: o preto do cemitério / da capa
+     - prata #CFD5E0 e aço #878FA1: o brilho da insígnia (insignia.png)
+     - sangue #8E1616 / #C03030: o vermelho do subtítulo "DARKER EDITION" e dos
+       olhos do Jericho na capa (amostra do vermelho: #800000–#B00000 no subtítulo,
+       #B03030/#C03030 no brilho dos olhos) -->
+<resources>
+    <color name="dw_moonlight_pale">#DBE6F8</color>
+    <color name="dw_moonlight">#98B5E6</color>
+    <color name="dw_blue_mid">#6A85B6</color>
+    <color name="dw_steel_blue">#4467AB</color>
+    <color name="dw_navy_deep">#162035</color>
+    <color name="dw_navy">#2B3A5C</color>
+    <color name="dw_slate">#3D4255</color>
+    <color name="dw_abyss">#080707</color>
+    <color name="dw_panel">#121419</color>
+    <color name="dw_silver">#CFD5E0</color>
+    <color name="dw_steel">#878FA1</color>
+    <color name="dw_blood">#8E1616</color>
+    <color name="dw_blood_bright">#C03030</color>
+</resources>

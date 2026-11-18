@@ -1,0 +1,25 @@
+# Game data — never commit. This repo contains no game files; you must
+# supply your own Darkwatch (USA) disc (see README.md).
+*.xbe
+*.iso
+*.pck
+*.apk
+*.aab
+*.so
+*.idsig
+*.zip
+
+# Recompiled game code (derived from the user's own XBE) and the XBE itself
+/android/assets/
+/android/generated/
+/android/app/build/
+/android/.gradle/
+/android/app/.cxx/
+/android/third_party/
+
+# Local build outputs and caches
+build/
+out/
+*.log
+local.properties
+.DS_Store
