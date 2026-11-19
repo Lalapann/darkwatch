@@ -4,20 +4,33 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.Settings;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.widget.Button;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import java.io.File;
+import java.io.InputStream;
 
 // The launcher: the game's own screen before the game (PES5-Android's model —
 // the Black host has none). The official cover is the background, the buttons
@@ -36,6 +49,16 @@ public class LauncherActivity extends Activity {
     private boolean importing;  // the file picker or the copy is up: nothing else is asked meanwhile
     private boolean checking;   // a check asked from the options is under way
 
+    // Donate via Pix (v29): the receiver's Pix key and the bank's exact BR Code
+    // payload (CRC16, do not regenerate from the key — the txid, CEP and city
+    // are part of the payload). This PUBLIC repo ships placeholders
+    // ("SEU NOME AQUI" / "SUA-CHAVE-PIX-AQUI" / "SEU-PAYLOAD-PIX-AQUI") —
+    // replace them with your own Pix key and payload, and add your own QR
+    // (assets/donate_pix_qr.png, not included here), to make Donate work.
+    private static final String DONATE_NAME = "SEU NOME AQUI";
+    private static final String PIX_KEY = "SUA-CHAVE-PIX-AQUI";
+    private static final String PIX_PAYLOAD = "SEU-PAYLOAD-PIX-AQUI";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -43,6 +66,7 @@ public class LauncherActivity extends Activity {
         findViewById(R.id.button_play).setOnClickListener(v -> onPlay());
         findViewById(R.id.button_import).setOnClickListener(v -> startImport());
         findViewById(R.id.button_options).setOnClickListener(v -> showOptions());
+        findViewById(R.id.button_donate).setOnClickListener(v -> showDonateDialog());
         // the touch layout the game starts with, once: never overwrites a layout
         // the player already moved around in the in-game editor
         TouchLayout.ensureDefault(this);
@@ -288,6 +312,137 @@ public class LauncherActivity extends Activity {
                     }
                 })
                 .show();
+    }
+
+    private int dp(int v) {
+        return Math.round(v * getResources().getDisplayMetrics().density);
+    }
+
+    // Donate via Pix (v29): the QR of the bank's exact payload, the receiver's
+    // name, the key and the copy-and-paste code, with copy buttons. Same as the
+    // I am Setsuna launcher, adapted to this launcher's AlertDialog + palette
+    // (the QR card stays white so it scans; the payload box is navy on the
+    // dark panel). The content scrolls, so the dialog fits in landscape too.
+    private void showDonateDialog() {
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setPadding(dp(8), dp(4), dp(8), dp(4));
+        // QR in a white card, centered (the PNG is the QR of the exact payload;
+        // if the asset is missing, the dialog still shows the text).
+        try {
+            InputStream qin = getAssets().open("donate_pix_qr.png");
+            Bitmap qrBm = BitmapFactory.decodeStream(qin);
+            qin.close();
+            if (qrBm != null) {
+                LinearLayout qrCard = new LinearLayout(this);
+                qrCard.setOrientation(LinearLayout.VERTICAL);
+                qrCard.setGravity(Gravity.CENTER);
+                GradientDrawable cardBg = new GradientDrawable();
+                cardBg.setColor(0xFFFFFFFF);
+                cardBg.setCornerRadius(dp(8));
+                qrCard.setBackground(cardBg);
+                qrCard.setPadding(dp(10), dp(10), dp(10), dp(10));
+                ImageView qrIv = new ImageView(this);
+                qrIv.setImageBitmap(qrBm);
+                qrCard.addView(qrIv, new LinearLayout.LayoutParams(dp(140), dp(140)));
+                LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                cardLp.gravity = Gravity.CENTER_HORIZONTAL;
+                cardLp.topMargin = dp(4);
+                cardLp.bottomMargin = dp(4);
+                col.addView(qrCard, cardLp);
+            }
+        } catch (Exception ignored) {}
+        TextView nameTv = new TextView(this);
+        nameTv.setText(DONATE_NAME);
+        nameTv.setTextColor(getColor(R.color.dw_moonlight_pale));
+        nameTv.setTypeface(Typeface.DEFAULT_BOLD);
+        nameTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
+        nameTv.setGravity(Gravity.CENTER);
+        col.addView(nameTv);
+        TextView keyLab = new TextView(this);
+        keyLab.setText(R.string.donate_key_label);
+        keyLab.setTextColor(getColor(R.color.dw_moonlight));
+        keyLab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
+        keyLab.setGravity(Gravity.CENTER);
+        keyLab.setPadding(0, dp(8), 0, 0);
+        col.addView(keyLab);
+        TextView keyTv = new TextView(this);
+        keyTv.setText(PIX_KEY);
+        keyTv.setTextColor(getColor(R.color.dw_moonlight_pale));
+        keyTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+        keyTv.setGravity(Gravity.CENTER);
+        col.addView(keyTv);
+        TextView copyLab = new TextView(this);
+        copyLab.setText(R.string.donate_payload_label);
+        copyLab.setTextColor(getColor(R.color.dw_moonlight));
+        copyLab.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10);
+        copyLab.setGravity(Gravity.CENTER);
+        copyLab.setPadding(0, dp(8), 0, 0);
+        col.addView(copyLab);
+        TextView payloadTv = new TextView(this);
+        payloadTv.setText(PIX_PAYLOAD);
+        payloadTv.setTextColor(getColor(R.color.dw_moonlight_pale));
+        payloadTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9);
+        payloadTv.setGravity(Gravity.CENTER);
+        GradientDrawable payBg = new GradientDrawable();
+        payBg.setColor(getColor(R.color.dw_navy));
+        payBg.setCornerRadius(dp(6));
+        payloadTv.setBackground(payBg);
+        payloadTv.setPadding(dp(8), dp(8), dp(8), dp(8));
+        LinearLayout.LayoutParams payLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        payLp.topMargin = dp(4);
+        col.addView(payloadTv, payLp);
+        // Copy buttons, side by side, same secondary style as the launcher buttons.
+        LinearLayout copyRow = new LinearLayout(this);
+        copyRow.setOrientation(LinearLayout.HORIZONTAL);
+        Button copyCodeBtn = new Button(this);
+        copyCodeBtn.setText(R.string.donate_copy_code);
+        copyCodeBtn.setTextColor(getColor(R.color.dw_moonlight_pale));
+        copyCodeBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        copyCodeBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        copyCodeBtn.setBackground(getDrawable(R.drawable.btn_secondary));
+        copyCodeBtn.setMinimumHeight(dp(36));
+        copyCodeBtn.setOnClickListener(v ->
+                copyPixToClipboard("Pix copia e cola", PIX_PAYLOAD, getString(R.string.donate_copied_code)));
+        LinearLayout.LayoutParams cbLp = new LinearLayout.LayoutParams(0, dp(36), 1f);
+        cbLp.rightMargin = dp(6);
+        copyRow.addView(copyCodeBtn, cbLp);
+        Button copyKeyBtn = new Button(this);
+        copyKeyBtn.setText(R.string.donate_copy_key);
+        copyKeyBtn.setTextColor(getColor(R.color.dw_moonlight_pale));
+        copyKeyBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        copyKeyBtn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
+        copyKeyBtn.setBackground(getDrawable(R.drawable.btn_secondary));
+        copyKeyBtn.setMinimumHeight(dp(36));
+        copyKeyBtn.setOnClickListener(v ->
+                copyPixToClipboard("Chave Pix", PIX_KEY, getString(R.string.donate_copied_key)));
+        LinearLayout.LayoutParams kbLp = new LinearLayout.LayoutParams(0, dp(36), 1f);
+        kbLp.leftMargin = dp(6);
+        copyRow.addView(copyKeyBtn, kbLp);
+        LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        rowLp.topMargin = dp(10);
+        col.addView(copyRow, rowLp);
+        ScrollView scroll = new ScrollView(this);
+        scroll.addView(col);
+        dialog = new AlertDialog.Builder(this, R.style.DarkwatchDialog)
+                .setTitle(R.string.donate_title)
+                .setView(scroll)
+                .setNegativeButton(R.string.donate_close, null)
+                .show();
+    }
+
+    // copy to the clipboard (donate via Pix), with a toast either way
+    private void copyPixToClipboard(String label, String text, String toastMsg) {
+        try {
+            ClipboardManager cm = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            cm.setPrimaryClip(ClipData.newPlainText(label, text));
+            Toast.makeText(this, toastMsg, Toast.LENGTH_SHORT).show();
+        } catch (Exception e) {
+            Toast.makeText(this, R.string.donate_copy_failed, Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void chooseRenderScale() {

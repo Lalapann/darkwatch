@@ -25,9 +25,15 @@ accepted:
 
 ## Current state
 
-**v28 (version 3.6, 2026-11-18)** — the latest build, tested on the Galaxy
+**v29 (version 3.7, 2026-11-19)** — the latest build, tested on the Galaxy
 S23 (Adreno 740), Galaxy S20+ (Mali-G77) and Poco X3 Pro (Adreno 640).
+First public release: [Darkwatch-nativelauncher 0.1](https://github.com/CowKillers/darkwatch-android/releases/tag/v0.1).
 
+- **Donate button (v29)** — a small pill in the launcher, in the launcher's
+  colours, that opens a "Donate via Pix" dialog with the QR code, the Pix
+  key and the copy-and-paste code, with copy buttons. (The public repo ships
+  Pix placeholders — replace them with your own key/payload and QR to make
+  Donate work in your own build.)
 - **Video: fixed** (v16) — the film/movie quads render correctly.
 - **Audio: fixed** (v18) — correct pitch, no double sample-rate conversion.
 - **White stain when aiming: fix in progress** (v27/v28) — a large 3D draw
@@ -92,7 +98,7 @@ partitions), the recompile step has to run again.
 | `third_party/XboxXBERecomp/` | XboxXBERecomp SDK at pin `99078b1`, with `patches/xbexbe.patch` applied |
 | `patches/xbexbe.patch` | Maintained SDK changes (CPU services, file access, input, audio, rendering) |
 | `config/xbexbe-toolchain.json` | Pinned toolchain: repo, commit, title ID, entry point, XBE SHA-256 |
-| `analysis/` | Build and test reports for every version (v1–v28) plus REA investigations |
+| `analysis/` | Build and test reports for every version (v1–v29) plus REA investigations |
 | `docs/screenshots/` | Gameplay screenshots (S23) |
 | `scripts/build-apk.sh` | Release APK build + sign script |
 | `licenses/` | Third-party licenses (SDL, Dear ImGui, toml++, Zydis/Zycore, …) |

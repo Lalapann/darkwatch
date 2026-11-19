@@ -96,6 +96,18 @@
             android:textSize="16sp"
             android:letterSpacing="0.08" />
 
+        <Button
+            android:id="@+id/button_donate"
+            android:layout_width="150dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="12dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/btn_secondary"
+            android:text="@string/launcher_donate"
+            android:textColor="@color/dw_moonlight_pale"
+            android:textSize="14sp"
+            android:letterSpacing="0.08" />
+
         <TextView
             android:id="@+id/launcher_status"
             android:layout_width="wrap_content"

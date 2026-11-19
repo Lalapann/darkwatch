@@ -8,6 +8,7 @@
     <string name="launcher_play">Jogar</string>
     <string name="launcher_import">Importar jogo</string>
     <string name="launcher_options">Opções</string>
+    <string name="launcher_donate">Donate</string>
     <string name="launcher_game_found">Jogo encontrado — pronto para jogar</string>
     <string name="launcher_game_missing">Jogo não encontrado — importe a imagem do disco (.iso)</string>
 
@@ -25,6 +26,17 @@
     <string name="launcher_imported_title">Jogo importado</string>
     <string name="launcher_imported_msg">A imagem do disco está no lugar. Toque em Jogar.</string>
     <string name="launcher_version">Versão %1$s</string>
+
+    <!-- Donate via Pix -->
+    <string name="donate_title">Donate via Pix</string>
+    <string name="donate_key_label">Chave Pix</string>
+    <string name="donate_payload_label">Copia e cola</string>
+    <string name="donate_copy_code">Copiar código</string>
+    <string name="donate_copy_key">Copiar chave</string>
+    <string name="donate_copied_code">Código Pix copiado</string>
+    <string name="donate_copied_key">Chave Pix copiada</string>
+    <string name="donate_copy_failed">Não foi possível copiar.</string>
+    <string name="donate_close">Fechar</string>
 
     <!-- Opções do launcher -->
     <string name="launcher_options_title">Opções</string>

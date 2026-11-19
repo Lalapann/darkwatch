@@ -1,15 +1,17 @@
-# Darkwatch for Android — skeleton (NOT buildable yet)
+# Darkwatch for Android
 
 An unofficial native Android port of the original Xbox version of *Darkwatch*,
 statically recompiled with XboxXBE-Recomp and drawn with Vulkan. No emulator,
 no game assets included.
 
-**Status: skeleton only.** This tree is the Black-Android host with the
-Darkwatch identity swapped in and the BLACK game code removed. It does **not**
-build yet — the generated game C++ does not exist here (see "What is missing"
-below). Do not try to build an APK from this tree as-is; CMake will stop with
-`No recompiled code` because `generated/game/` and `assets/default.xbe` are
-absent, by design.
+**Status: working — v29 (version 3.7, 2026-11-19).** This tree builds a
+working APK (video fixed in v16, audio fixed in v18, Donate button in the
+launcher in v29) and has been tested on the Galaxy S23, Galaxy S20+ and Poco
+X3 Pro. First public release:
+[Darkwatch-nativelauncher 0.1](https://github.com/CowKillers/darkwatch-android/releases/tag/v0.1).
+The generated game C++ does not live in this repo (see "What is missing"
+below) — it is created locally from your own disc by the recompile step, and
+CMake stops with `No recompiled code` until then, by design.
 
 ## What this is
 
