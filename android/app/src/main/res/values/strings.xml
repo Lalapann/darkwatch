@@ -2,75 +2,76 @@
 <resources>
     <string name="app_name">Darkwatch Android</string>
 
-    <!-- Launcher (PT-BR) -->
+    <!-- Launcher (ID) -->
     <string name="launcher_title">DARKWATCH</string>
     <string name="launcher_subtitle">DARKER EDITION</string>
-    <string name="launcher_play">Jogar</string>
-    <string name="launcher_import">Importar jogo</string>
-    <string name="launcher_options">Opções</string>
-    <string name="launcher_donate">Donate</string>
-    <string name="launcher_game_found">Jogo encontrado — pronto para jogar</string>
-    <string name="launcher_game_missing">Jogo não encontrado — importe a imagem do disco (.iso)</string>
+    <string name="launcher_play">Main</string>
+    <string name="launcher_import">Impor game</string>
+    <string name="launcher_options">Opsi</string>
+    <string name="launcher_donate">Donasi</string>
+    <string name="launcher_game_found">Game ditemukan — siap dimainkan</string>
+    <string name="launcher_game_missing">Game tidak ditemukan — impor image disk (.iso)</string>
 
-    <string name="launcher_no_game_title">Jogo não encontrado</string>
-    <string name="launcher_no_game_msg">O jogo ainda não está no celular. Copie a imagem do disco (.iso) ou os arquivos extraídos (default.xbe e pastas) para a pasta Darkwatch no armazenamento, ou importe a imagem do disco agora.</string>
-    <string name="launcher_import_action">Importar jogo</string>
+    <string name="launcher_no_game_title">Game tidak ditemukan</string>
+    <string name="launcher_no_game_msg">Game belum ada di HP. Salin image disk (.iso) atau file hasil ekstrak (default.xbe dan folder-foldernya) ke folder Darkwatch di penyimpanan, atau impor image disk sekarang.</string>
+    <string name="launcher_import_action">Impor game</string>
     <string name="launcher_ok">OK</string>
-    <string name="launcher_cancel">Cancelar</string>
+    <string name="launcher_cancel">Batal</string>
 
-    <string name="launcher_storage_title">Acesso ao armazenamento</string>
-    <string name="launcher_storage_msg">O Darkwatch lê o jogo da pasta Darkwatch no armazenamento do celular:\n\n/storage/emulated/0/Darkwatch\n\nNa próxima tela, ative “Permitir acesso para gerenciar todos os arquivos” para o Darkwatch Android e volte.</string>
-    <string name="launcher_storage_allow">Permitir acesso</string>
-    <string name="launcher_storage_not_now">Agora não</string>
+    <string name="launcher_storage_title">Akses penyimpanan</string>
+    <string name="launcher_storage_msg">Darkwatch membaca game dari folder Darkwatch di penyimpanan HP:\n\n/storage/emulated/0/Darkwatch\n\nDi layar berikutnya, aktifkan “Izinkan akses untuk mengelola semua file” untuk Darkwatch Android, lalu kembali.</string>
+    <string name="launcher_storage_allow">Izinkan akses</string>
+    <string name="launcher_storage_not_now">Nanti saja</string>
 
-    <string name="launcher_imported_title">Jogo importado</string>
-    <string name="launcher_imported_msg">A imagem do disco está no lugar. Toque em Jogar.</string>
-    <string name="launcher_version">Versão %1$s</string>
+    <string name="launcher_imported_title">Game diimpor</string>
+    <string name="launcher_imported_msg">Image disk sudah di tempatnya. Ketuk Main.</string>
+    <string name="launcher_version">Versi %1$s</string>
 
-    <!-- Donate via Pix -->
-    <string name="donate_title">Donate via Pix</string>
-    <string name="donate_key_label">Chave Pix</string>
-    <string name="donate_payload_label">Copia e cola</string>
-    <string name="donate_copy_code">Copiar código</string>
-    <string name="donate_copy_key">Copiar chave</string>
-    <string name="donate_copied_code">Código Pix copiado</string>
-    <string name="donate_copied_key">Chave Pix copiada</string>
-    <string name="donate_copy_failed">Não foi possível copiar.</string>
-    <string name="donate_close">Fechar</string>
+    <!-- Donasi via Pix -->
+    <string name="donate_title">Donasi via Pix</string>
+    <string name="donate_key_label">Kunci Pix</string>
+    <string name="donate_payload_label">Salin &amp; tempel</string>
+    <string name="donate_copy_code">Salin kode</string>
+    <string name="donate_copy_key">Salin kunci</string>
+    <string name="donate_copied_code">Kode Pix disalin</string>
+    <string name="donate_copied_key">Kunci Pix disalin</string>
+    <string name="donate_copy_failed">Tidak dapat menyalin.</string>
+    <string name="donate_close">Tutup</string>
 
-    <!-- Opções do launcher -->
-    <string name="launcher_options_title">Opções</string>
-    <string name="opt_render_scale">Escala de renderização</string>
-    <string name="opt_render_scale_50">50% — cerca de 540p (mais leve)</string>
-    <string name="opt_render_scale_67">67% — cerca de 720p (padrão)</string>
-    <string name="opt_render_scale_75">75% — cerca de 810p</string>
-    <string name="opt_render_scale_100">100% — resolução nativa</string>
-    <string name="opt_fps_cap">Limite de FPS</string>
-    <string name="opt_fps_unlimited">Sem limite</string>
+    <!-- Opsi launcher -->
+    <string name="launcher_options_title">Opsi</string>
+    <string name="opt_render_scale">Skala render</string>
+    <string name="opt_render_scale_50">50% — sekitar 540p (paling ringan)</string>
+    <string name="opt_render_scale_67">67% — sekitar 720p (bawaan)</string>
+    <string name="opt_render_scale_75">75% — sekitar 810p</string>
+    <string name="opt_render_scale_100">100% — resolusi asli</string>
+    <string name="opt_fps_cap">Batas FPS</string>
+    <string name="opt_fps_unlimited">Tanpa batas</string>
     <string name="opt_fps_30">30 FPS</string>
     <string name="opt_fps_60">60 FPS</string>
-    <string name="opt_vsync">Sincronização vertical (VSync)</string>
-    <string name="opt_on">Ligada</string>
-    <string name="opt_off">Desligada</string>
-    <string name="opt_skip_intros">Pular introduções</string>
-    <string name="opt_yes">Sim</string>
-    <string name="opt_no">Não</string>
-    <string name="opt_touch_layout">Layout dos controles</string>
-    <string name="opt_touch_default">Padrão — 2 dedos</string>
-    <string name="opt_touch_three">3 dedos (garra)</string>
-    <string name="opt_touch_four">4 dedos</string>
-    <string name="opt_touch_size">Tamanho dos controles</string>
-    <string name="opt_touch_size_75">Pequeno — 75%</string>
+    <string name="opt_vsync">Sinkronisasi vertikal (VSync)</string>
+    <string name="opt_on">Aktif</string>
+    <string name="opt_off">Nonaktif</string>
+    <string name="opt_skip_intros">Lewati intro</string>
+    <string name="opt_yes">Ya</string>
+    <string name="opt_no">Tidak</string>
+    <string name="opt_touch_layout">Tata letak kontrol</string>
+    <string name="opt_touch_default">Bawaan — 2 jari</string>
+    <string name="opt_touch_three">3 jari (cakar)</string>
+    <string name="opt_touch_four">4 jari</string>
+    <string name="opt_touch_size">Ukuran kontrol</string>
+    <string name="opt_touch_size_75">Kecil — 75%</string>
     <string name="opt_touch_size_100">Normal — 100%</string>
-    <string name="opt_touch_size_125">Grande — 125%</string>
-    <string name="opt_touch_opacity">Opacidade dos controles</string>
-    <string name="opt_touch_opacity_60">60% — bem transparente</string>
-    <string name="opt_touch_opacity_85">85% — padrão</string>
-    <string name="opt_touch_opacity_100">100% — opaco</string>
-    <string name="opt_touch_hint">Dica: dentro do jogo, em Configurações → TOUCH, dá para mover cada botão na tela e trocar a aparência.</string>
-    <string name="opt_check_startup">Verificar atualizações ao iniciar</string>
-    <string name="opt_check_now">Verificar atualizações agora</string>
-    <string name="opt_reset">Restaurar padrões</string>
-    <string name="opt_reset_done">Padrões restaurados.</string>
-    <string name="opt_applied">Opção aplicada.</string>
+    <string name="opt_touch_size_125">Besar — 125%</string>
+    <string name="opt_touch_opacity">Opasitas kontrol</string>
+    <string name="opt_touch_opacity_60">60% — sangat transparan</string>
+    <string name="opt_touch_opacity_85">85% — bawaan</string>
+    <string name="opt_touch_opacity_100">100% — solid</string>
+    <string name="opt_touch_hint">Tips: di dalam game, buka Settings → TOUCH, lalu kamu bisa memindahkan tiap tombol di layar dan mengganti tampilannya.</string>
+    <string name="opt_check_startup">Periksa pembaruan saat dibuka</string>
+    <string name="opt_check_now">Periksa pembaruan sekarang</string>
+    <string name="opt_reset">Pulihkan ke bawaan</string>
+    <string name="opt_reset_done">Pengaturan dipulihkan.</string>
+    <string name="opt_applied">Opsi diterapkan.</string>
+</resources>
 </resources>
